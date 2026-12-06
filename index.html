@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10151d" />
+    <meta name="description" content="Scan a folder and every subfolder to total your video durations privately in your browser." />
+    <title>Video Time — Folder Duration Scanner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar"><a class="brand" href="/" aria-label="Video Time home"><span class="brand-mark">▶</span> video<span>time</span></a><span class="privacy-pill"><i></i> Files stay on your device</span></header>
+      <section class="hero">
+        <div class="eyebrow">YOUR WHOLE LIBRARY, IN ONE TOTAL</div>
+        <h1>How much time<br />is in <em>that folder?</em></h1>
+        <p>Pick a folder. We’ll scan every nested folder and add up your videos right here in your browser.</p>
+        <label class="pick-button" for="folder-input"><span>＋</span> Choose a folder<input id="folder-input" type="file" webkitdirectory directory multiple /></label>
+        <div class="supported">MP4 · MOV · M4V · WebM · MKV · AVI · WMV · FLV · 3GP</div>
+      </section>
+      <section class="results" aria-live="polite">
+        <div class="summary-grid">
+          <article class="metric total-card"><span class="metric-label">TOTAL DURATION</span><strong id="total-time">00:00:00</strong><span id="total-caption">Choose a folder to get started</span></article>
+          <article class="metric"><span class="metric-label">VIDEOS FOUND</span><strong id="video-count">0</strong><span>video files in all subfolders</span></article>
+          <article class="metric"><span class="metric-label">SCANNED</span><strong id="scan-count">0 / 0</strong><span id="scan-caption">Ready when you are</span></article>
+        </div>
+        <div class="list-heading"><div><span class="eyebrow">FOLDER CONTENTS</span><h2 id="folder-name">No folder selected</h2></div><button id="clear-button" class="text-button" type="button" hidden>Clear results</button></div>
+        <div id="empty-state" class="empty-state"><div class="folder-icon">▱</div><strong>Your video list will appear here</strong><span>Nested folders are included automatically.</span></div>
+        <div id="video-list" class="video-list"></div>
+        <div id="unsupported-note" class="notice" hidden></div>
+      </section>
+      <footer>Private by design <span>•</span> Nothing is uploaded or stored</footer>
+    </main>
+    <script src="app.js" defer></script>
+  </body>
+</html>
