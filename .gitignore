@@ -7,3 +7,6 @@ dist/
 .DS_Store
 Videos/
 Untitled.ipynb
+
+.vercel
+.env*
